@@ -2,13 +2,15 @@
 
 A structured workspace for solving LeetCode problems and maintaining high-quality study notes. The repository couples a simple Python CLI with a Google Sheets source to keep solutions, notes, and indexes synchronized.
 
+**Automatic sync is paused.** The [Update Study Notes workflow](https://github.com/nicolasgioanni/LeetNotes/actions/workflows/notes.yml) is disabled in GitHub Actions. To resume scheduled syncs, uncomment the `schedule` block in [notes.yml](.github/workflows/notes.yml) on `main` and enable the workflow. Enabling it alone allows manual runs only.
+
 ## Objectives
 
 - Solve or review at least one problem every day and log the result immediately.
 - Maintain a clear, navigable record of solved problems.  
 - Capture approach, edge cases, and time/space complexity for easy review.  
 - Keep folders and indexes consistent through automated generation.
-- Let automation rebuild notes each morning, then skim the diff to stay accountable.
+- Review the changes after regenerating notes.
 
 ## Repository Structure
 
@@ -21,7 +23,7 @@ A structured workspace for solving LeetCode problems and maintaining high-qualit
 - **tests/**  
   - Unit tests for the renderers and utilities.  
 - **.github/workflows/**  
-  - `notes.yml`: Workflow that runs on a schedule to update notes and solution files.  
+  - `notes.yml` defines the workflow that updates notes and solution files.
 - **pyproject.toml**  
   - Build metadata for the CLI package.  
 - **README.md**  
@@ -35,7 +37,7 @@ A structured workspace for solving LeetCode problems and maintaining high-qualit
 2. The CLI resolves each **problem title** to the official LeetCode slug/URL and **normalizes the repository layout** so every problem has a dedicated folder.  
 3. The CLI **writes `solution.py`** using the code found in the **Solutions Sheet** for that problem. If multiple variants are provided (e.g., “Two Pointers”, “Heap”), files are suffixed accordingly.  
 4. The CLI generates the notes file under `Notes/` (for example `Notes/blind75.md`) from the **Notes Sheet**.  
-5. A GitHub Actions workflow (`.github/workflows/notes.yml`) runs the CLI on a schedule and commits any changes (new notes or updated solution files).  
+5. When enabled and triggered, the GitHub Actions workflow runs the CLI and commits any changes.
 
 ## Conventions
 
@@ -51,7 +53,7 @@ A structured workspace for solving LeetCode problems and maintaining high-qualit
 3. **Add the solution code to the Solutions Sheet** (CSV):  
    - Use the exact **problem title** in the title column.  
    - Put your **Python solution code** in the `solution` column (plain text; no code fences).  
-4. **Run the CLI** locally or wait for the GitHub Actions workflow to run. The CLI will:  
+4. **Run the CLI locally** to generate the updated files.
    - Create/update `Problems/<Problem Title>/solution.py` **from the Solutions Sheet**.  
    - Regenerate `Notes/blind75.md` **from the Notes Sheet**.  
 
@@ -94,7 +96,7 @@ This will generate:
 - `Notes/dp50.md`  
 - `Problems/DP50/`  
 
-The scheduled workflow will keep both notes and solution files up to date whenever you change either sheet.
+Run the CLI again after editing either sheet to refresh the local files.
 
 ## License
 This project is licensed under the MIT License. see the LICENSE file for details.

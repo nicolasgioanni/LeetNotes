@@ -1,8 +1,9 @@
 name: Update Study Notes
 
 on:
-  schedule:
-    - cron: "0 13 * * 1-4,6"
+  # Scheduled syncs are paused. Keep the previous schedule for reference.
+  # schedule:
+  #   - cron: "0 13 * * 1-4,6"
   workflow_dispatch:
 
 permissions:
